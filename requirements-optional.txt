@@ -1,0 +1,5 @@
+# Optional accelerated inference. The app must run without this installed.
+-r requirements.txt
+onnxruntime==1.32.0
+# NVIDIA users may swap the line above for onnxruntime-gpu (match your CUDA/cuDNN);
+# not pinned here until we have a GPU path to test.

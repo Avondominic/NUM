@@ -1,0 +1,24 @@
+# Project Instant — runtime dependencies
+# Target: Windows 11, CPython 3.11 (64-bit).
+# Resolved and verified against win_amd64 / cp311 wheels on 2026-12-03.
+# Optional extras live in requirements-optional.txt.
+
+# OpenCV: mediapipe hard-depends on opencv-contrib-python. Installing
+# opencv-python alongside it puts two copies of the same `cv2` package on
+# disk and breaks imports, so we pin the contrib build only. It is a strict
+# superset of opencv-python.
+opencv-contrib-python==5.1.0.95
+
+# MediaPipe Tasks API (mediapipe.tasks.python.vision). 1.x no longer ships the
+# legacy mp.solutions API at all.
+mediapipe==1.2.3
+
+# numpy 2.5.x requires Python >= 3.12; 2.4.6 is the newest release for 3.11.
+numpy==2.4.6
+
+PySide6==6.12.1
+moderngl==5.13.0
+
+# Virtual camera output. On Windows the 'obs' backend needs OBS Studio
+# installed (it registers the OBS Virtual Camera DirectShow filter).
+pyvirtualcam==0.15.0
