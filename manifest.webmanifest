@@ -1,0 +1,11 @@
+{
+  "name": "Num",
+  "short_name": "Num",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050506",
+  "theme_color": "#050506",
+  "icons": [{ "src": "./icon.png", "sizes": "any", "type": "image/png" }]
+}

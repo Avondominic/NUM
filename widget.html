@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Num — iPhone widget</title>
+    <meta name="theme-color" content="#050506" />
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #050506; color: #d7d9da; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+      main { max-width: 440px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px 48px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      .sub { color: #6a7075; margin: 0 0 24px; }
+      ol { padding-left: 22px; margin: 0 0 24px; }
+      li { margin-bottom: 14px; }
+      b { color: #f5d061; font-weight: 600; }
+      button { width: 100%; padding: 16px; font: inherit; letter-spacing: .08em; color: #f5d061; background: none; border: 1px solid rgba(245,208,97,.7); }
+      button:active { background: rgba(245,208,97,.1); }
+      #msg { min-height: 24px; margin: 10px 0 0; text-align: center; color: #8ccbff; }
+      textarea { display: none; width: 100%; height: 160px; margin-top: 12px; background: #0a0b0c; color: #d7d9da; border: 1px solid #262a2e; font: 12px monospace; box-sizing: border-box; }
+      a { color: #8ccbff; }
+      .note { color: #6a7075; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Num widget for iPhone</h1>
+      <p class="sub">Shows the last snap a friend sent you, on your home screen.</p>
+
+      <ol>
+        <li>Install <b>Scriptable</b> from the App Store. It is free.</li>
+        <li>Tap the button below to <b>copy the script</b>.</li>
+        <li>Open Scriptable, tap <b>+</b>, and <b>paste</b>. Tap the name at the top, rename it <b>Num</b>, then tap <b>Done</b>.</li>
+        <li>Tap the <b>Num</b> script once to run it. <b>Sign in</b> with your email and password.</li>
+        <li>On your home screen: press and hold an empty spot, tap <b>+</b>, choose <b>Scriptable</b>, pick a size, and tap <b>Add Widget</b>.</li>
+        <li>Press and hold the new widget, tap <b>Edit Widget</b>, and set <b>Script</b> to <b>Num</b>.</li>
+      </ol>
+
+      <button id="copy" type="button" disabled>copy the script</button>
+      <p id="msg" role="status"></p>
+      <textarea id="fallback" readonly aria-label="the script"></textarea>
+
+      <p class="note">
+        No password yet? Open the <a href="./">Num page</a>, sign in, then use Account → save password.
+        The widget can lag: iPhone decides how often widgets refresh, usually every 15 minutes or more.
+      </p>
+    </main>
+
+    <script>
+      var script = ''
+      var button = document.getElementById('copy')
+      var msg = document.getElementById('msg')
+      var box = document.getElementById('fallback')
+
+      // Loaded ahead of the tap: Safari only allows copying straight from a tap.
+      fetch('./num-widget.js')
+        .then(function (r) { return r.text() })
+        .then(function (text) { script = text; button.disabled = false })
+        .catch(function () { msg.textContent = 'could not load the script — check your internet' })
+
+      function showBox() {
+        box.value = script
+        box.style.display = 'block'
+        box.focus()
+        box.select()
+        msg.textContent = 'Select all, then copy by hand'
+      }
+
+      button.addEventListener('click', function () {
+        if (!navigator.clipboard) return showBox()
+        navigator.clipboard.writeText(script).then(
+          function () { msg.textContent = 'copied — now open Scriptable' },
+          showBox
+        )
+      })
+    </script>
+  </body>
+</html>
